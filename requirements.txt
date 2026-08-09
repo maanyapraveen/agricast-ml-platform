@@ -1,0 +1,15 @@
+pandas
+numpy
+scikit-learn
+lightgbm
+joblib
+streamlit
+plotly
+fastapi
+uvicorn
+sqlalchemy
+psycopg2-binary
+pandera[pandas]>=0.22.1
+shap==0.52.0
+matplotlib
+requests

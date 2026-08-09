@@ -1,0 +1,20 @@
+ARG AIRFLOW_VERSION=2.10.5
+FROM apache/airflow:${AIRFLOW_VERSION}
+
+ARG AIRFLOW_VERSION
+
+USER root
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+USER airflow
+
+COPY --chown=airflow:0 requirements.txt /requirements.txt
+
+# Keep the image's Airflow version fixed while installing the packages
+# required by the existing AgriCast DAG tasks.
+RUN pip install --no-cache-dir \
+    "apache-airflow==${AIRFLOW_VERSION}" \
+    -r /requirements.txt
